@@ -1,88 +1,65 @@
-// Everything the README says lives here. Edit this file, then run
-// `node scripts/render.mjs` to redraw the cards and README.md.
-
+// Edit the profile here, then run node scripts/render.mjs.
 export const profile = {
-    name: "Dika Aprilio Wibowo",
-    handle: "dikaprilio",
-    role: "Product Engineer · Design Engineer",
-    file: "dikaprilio.fig",
-    status: "Open to work · Bogor, ID",
-
-    // Lines typed under the name, one after another
-    typing: [
-        "I build products end to end, from problem to launch.",
-        "Now: Product Engineering Intern at VecML.",
-        "Leading GDGoC IPB: 1,600 to 3,800+ members in 5 months.",
-        "AI-native by default: agents, MCP, RAG."
+  name: "Dika Aprilio Wibowo",
+  displayName: "Dika Aprilio",
+  handle: "dikaprilio",
+  site: "https://www.dikaaprilio.web.id",
+  role: "Product Engineer",
+  bio: "I’m Dika, a software engineering student at IPB University in Bogor, Indonesia. I co-founded [Omongin](https://omongin.id), where more than 400 students learn English. That’s our mascot, Kopi, asleep on the hill.",
+  afterHours:
+    "I make short films in my spare time. For [Ballers Addict](https://ballersaddict.com), I split a dunk into 16 layers and let visitors control the timing by scrolling.",
+  community:
+    "As chapter lead at [GDGoC IPB](https://www.gdgocipb.com/), I rebuilt our campus courtyard in 3D. During my term, the community grew from 1,093 to over 4,200 members.",
+  work: [
+    [
+      "english-chill-course",
+      "Omongin",
+      "https://omongin.id",
+      "Rehearse for a job interview in English with questions based on your CV.",
     ],
-
-    chips: ["SE @ IPB University", "Djarum Scholar", "Co-founder, Omongin"],
-
-    stats: [
-        { value: "3", suffix: "×", label: "NATIONAL 1ST PLACE", caption: "Aksesin, kotahujan.id, Lokerin" },
-        { value: "400", suffix: "+", label: "STUDENTS", caption: "on Omongin, which I co-founded" },
-        { value: "7", suffix: "", label: "FEATURES SHIPPED", caption: "at VecML, with 5 engineers" },
-        { value: "3,800", suffix: "+", label: "GDGOC MEMBERS", caption: "from 1,600 in 5 months" }
+    [
+      "tech-league",
+      "Tech League",
+      "/projects/tech-league",
+      "I led the website and campaign for a national competition that drew 1,500 teams across three tracks.",
     ],
-
-    // Selected work, one card each. `art` picks the little illustration.
-    work: [
-        {
-            slug: "aksesin", name: "Aksesin", art: "pin",
-            award: "1ST · IFEST NATIONAL HACKATHON 2026",
-            blurb: "AI travel companion that lets people with disabilities check how accessible a place is, stage by stage, before they leave home.",
-            facts: "229 places · SUS 80.65",
-            stack: ["Expo", "Fastify", "PostGIS + pgvector", "Mastra agents"],
-            link: "aksesin.onefatir.dev", href: "https://aksesin.onefatir.dev"
-        },
-        {
-            slug: "kotahujan", name: "kotahujan.id", art: "rain",
-            award: "1ST · NUSANTARA DIGITAL CITY 2026",
-            blurb: "Digital city platform for Bogor: places, food, local businesses, events, BISKITA and angkot routes, and SundaQuest for learning Sundanese.",
-            facts: "Solo build",
-            stack: ["PostgreSQL", "Hybrid RAG", "MCP server", "GitHub Actions"],
-            link: "kotahujan.id", href: "https://kotahujan.id"
-        },
-        {
-            slug: "lokerin", name: "Lokerin", art: "mic",
-            award: "1ST · ITASE 7.0 WEB DEVELOPMENT 2026",
-            blurb: "Voice-first, agentic job platform: tell your story, get a CV built only from facts you confirmed, then matched openings.",
-            facts: "Telkom University Purwokerto",
-            stack: ["TypeScript", "AI agents", "Voice"],
-            link: "lokerin-backend", href: "https://github.com/dikaprilio/lokerin-backend"
-        },
-        {
-            slug: "omongin", name: "Omongin", art: "chat",
-            award: "CO-FOUNDER · 400+ STUDENTS",
-            blurb: "English-speaking platform that pairs live tutors with AI practice. I lead product and engineering. Now a registered company.",
-            facts: "Since Oct 2025",
-            stack: ["Next.js", "Supabase", "CRM automation"],
-            link: "omongin.id", href: "https://omongin.id"
-        }
+    [
+      "aksesin",
+      "Aksesin",
+      "/projects/aksesin",
+      "Check accessibility from drop-off to destination at 229 places in Bogor and Bandung.",
     ],
-
-    // Icons are keyed into scripts/data/icons.json; `mark` draws a lettermark instead
-    stack: [
-        { label: "LANGUAGES AND WEB", items: ["typescript", "javascript", "python", "nextdotjs", "react", "tailwindcss"] },
-        { label: "MOBILE AND 3D", items: ["react:React Native", "expo", "threedotjs"] },
-        { label: "BACKEND AND DATA", items: ["fastify", "drizzle", "postgresql", "convex", "supabase"] },
-        { label: "DESIGN AND SHIP", items: ["figma", "mark:Ai:Illustrator", "vercel", "githubactions", "git"] }
+    [
+      "kotahujan",
+      "kotahujan.id",
+      "https://kotahujan.id",
+      "Find places to eat in Bogor and plan a trip by BISKITA or angkot.",
     ],
-    ai: ["Claude Code", "Mastra agents", "MCP servers", "RAG on pgvector", "Voice and speech"],
-
-    // Repositories to keep out of the activity card
-    activity: { hide: [] },
-
-    comms: [
-        { slug: "linkedin", label: "LINKEDIN", value: "dikaaprilio", href: "https://linkedin.com/in/dikaaprilio" },
-        { slug: "instagram", label: "INSTAGRAM", value: "@dikaaprilio.w", href: "https://instagram.com/dikaaprilio.w" },
-        { slug: "gmail", label: "EMAIL", value: "apridika07@gmail.com", href: "mailto:apridika07@gmail.com" }
+    [
+      "lokerin",
+      "Lokerin",
+      "https://github.com/dikaprilio/lokerin-backend",
+      "Talk through your experience, confirm the details and turn them into a PDF CV.",
     ],
-
-    sections: [
-        { slug: "work", title: "Selected work", sub: "things I designed and built" },
-        { slug: "stack", title: "Stack", sub: "what I build with" },
-        { slug: "activity", title: "Version history", sub: "redrawn every night" },
-        { slug: "comms", title: "Say hi", sub: "DMs are open" }
-    ]
+  ],
+  awards:
+    "Aksesin, kotahujan.id and Lokerin each won first place at a national competition.",
+  tools: [
+    [
+      "Web and mobile",
+      "TypeScript, JavaScript, Next.js, React, React Native, Expo, Tailwind CSS",
+    ],
+    [
+      "Backend and data",
+      "Python, Fastify, Drizzle, PostgreSQL, pgvector, Convex, Supabase",
+    ],
+    ["Design and motion", "Figma, Illustrator, Three.js"],
+    ["Development", "Git, GitHub Actions, Vercel, Claude Code, Mastra, MCP"],
+  ],
+  activity: { hide: [] },
+  contact: [
+    ["LinkedIn", "https://linkedin.com/in/dikaaprilio"],
+    ["Instagram", "https://instagram.com/dikaaprilio.w"],
+    ["Email", "mailto:apridika07@gmail.com"],
+  ],
 }

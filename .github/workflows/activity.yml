@@ -1,6 +1,6 @@
-# Redraws the "Version history" card from fresh GitHub activity every night and
+# Redraws the flower calendar and the portfolio feed from fresh GitHub activity every night and
 # publishes it on the `output` branch, which README.md reads the image from.
-name: Version history
+name: Contribution garden
 
 on:
   schedule:
@@ -50,5 +50,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -q -m "chore: redraw the version history card"
+          git commit -q -m "chore: refresh contribution garden"
           git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
