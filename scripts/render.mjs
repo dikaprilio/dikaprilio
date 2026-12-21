@@ -24,7 +24,7 @@ for (const mobile of [false, true]) {
 }
 
 const raw =
-  "https://raw.githubusercontent.com/" + p.handle + "/" + p.handle + "/output"
+  "https://raw.githubusercontent.com/" + p.handle + "/" + p.handle + "/refs/heads/output"
 const picture = (base, alt, href) =>
   `<a href="${href}"><picture><source media="(max-width: 767px)" srcset="${base}-mobile.svg"><img src="${base}.svg" width="100%" alt="${esc(alt)}"></picture></a>`
 const mark = (slug) =>
@@ -49,14 +49,13 @@ ${picture("assets/hero", p.name + " · " + p.role + " · Visit my portfolio", p.
     ["Portfolio", p.site],
     ["Projects", p.site + "/projects"],
     ["Experience", p.site + "/experience"],
-    ["Postcards", p.site + "/wall"],
   ])}</p>
 
 ${p.bio}
 
-${p.afterHours.replace("[Ballers Addict]", mark("ballers-addict") + " [Ballers Addict]")}
+${p.afterHours.replace("[Ballers Addict]", mark("ballers-addict") + "&nbsp;[Ballers Addict]")}
 
-${p.community.replace("[GDGoC IPB]", mark("gdgoc-ipb") + " [GDGoC IPB]")}
+${p.community.replace("[GDGoC IPB]", mark("gdgoc-ipb") + "&nbsp;[GDGoC IPB]")}
 
 ## Selected work
 

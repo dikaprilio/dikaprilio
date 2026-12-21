@@ -2,13 +2,13 @@
 
 <a href="https://www.dikaaprilio.web.id"><picture><source media="(max-width: 767px)" srcset="assets/hero-mobile.svg"><img src="assets/hero.svg" width="100%" alt="Dika Aprilio Wibowo · Product Engineer · Visit my portfolio"></picture></a>
 
-<p align="center"><a href="https://www.dikaaprilio.web.id">Portfolio</a> &nbsp; · &nbsp; <a href="https://www.dikaaprilio.web.id/projects">Projects</a> &nbsp; · &nbsp; <a href="https://www.dikaaprilio.web.id/experience">Experience</a> &nbsp; · &nbsp; <a href="https://www.dikaaprilio.web.id/wall">Postcards</a></p>
+<p align="center"><a href="https://www.dikaaprilio.web.id">Portfolio</a> &nbsp; · &nbsp; <a href="https://www.dikaaprilio.web.id/projects">Projects</a> &nbsp; · &nbsp; <a href="https://www.dikaaprilio.web.id/experience">Experience</a></p>
 
 I’m Dika, a software engineering student at IPB University in Bogor, Indonesia. I co-founded [Omongin](https://omongin.id), where more than 400 students learn English. That’s our mascot, Kopi, asleep on the hill.
 
-I make short films in my spare time. For <img src="assets/ballers-addict.png" width="21" height="21" align="absmiddle" alt=""> [Ballers Addict](https://ballersaddict.com), I split a dunk into 16 layers and let visitors control the timing by scrolling.
+I make short films in my spare time. For <img src="assets/ballers-addict.png" width="21" height="21" align="absmiddle" alt="">&nbsp;[Ballers Addict](https://ballersaddict.com), I split a dunk into 16 layers and let visitors control the timing by scrolling.
 
-As chapter lead at <img src="assets/gdgoc-ipb.png" width="21" height="21" align="absmiddle" alt=""> [GDGoC IPB](https://www.gdgocipb.com/), I rebuilt our campus courtyard in 3D. During my term, the community grew from 1,093 to over 4,200 members.
+As chapter lead at <img src="assets/gdgoc-ipb.png" width="21" height="21" align="absmiddle" alt="">&nbsp;[GDGoC IPB](https://www.gdgocipb.com/), I rebuilt our campus courtyard in 3D. During my term, the community grew from 1,093 to over 4,200 members.
 
 ## Selected work
 
@@ -34,7 +34,7 @@ Aksesin, kotahujan.id and Lokerin each won first place at a national competition
 
 </details>
 
-<a href="https://www.dikaaprilio.web.id/#activity"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/dikaprilio/dikaprilio/output/bloom-mobile.svg"><img src="https://raw.githubusercontent.com/dikaprilio/dikaprilio/output/bloom.svg" width="100%" alt="GitHub contributions by day, updated nightly. View my experience and activity."></picture></a>
+<a href="https://www.dikaaprilio.web.id/#activity"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/dikaprilio/dikaprilio/refs/heads/output/bloom-mobile.svg"><img src="https://raw.githubusercontent.com/dikaprilio/dikaprilio/refs/heads/output/bloom.svg" width="100%" alt="GitHub contributions by day, updated nightly. View my experience and activity."></picture></a>
 
 <p align="center"><strong><a href="https://www.dikaaprilio.web.id/wall">Leave me a postcard</a></strong></p>
 <p align="center"><a href="https://linkedin.com/in/dikaaprilio">LinkedIn</a> &nbsp; · &nbsp; <a href="https://instagram.com/dikaaprilio.w">Instagram</a> &nbsp; · &nbsp; <a href="mailto:apridika07@gmail.com">Email</a></p>
