@@ -2,6 +2,7 @@
 // the nightly snapshot, so refreshing the garden never requires a main commit.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { profile as p } from "./data/profile.mjs"
+import { story, tools, contact } from "./stories.mjs"
 import { hero } from "./hero.mjs"
 import { garden } from "./garden.mjs"
 import { activityCard } from "./lib/calendar.mjs"
@@ -14,6 +15,14 @@ mkdirSync(path("live"), { recursive: true })
 for (const mobile of [false, true]) {
   const suffix = mobile ? "-mobile" : ""
   write("assets/hero" + suffix + ".svg", hero(mobile))
+  for (const slug of ["projects", "postcard"])
+    write("assets/" + slug + suffix + ".svg", story(slug, mobile))
+  for (const [label] of p.contact)
+    write(
+      "assets/contact-" + label.toLowerCase() + suffix + ".svg",
+      contact(label, mobile),
+    )
+  write("assets/tools" + suffix + ".svg", tools(mobile))
   write("live/bloom" + suffix + ".svg", garden(activity, mobile))
   // Keep the URLs from the previous README working across GitHub's cache.
   for (const theme of ["light", "dark"])
@@ -24,17 +33,13 @@ for (const mobile of [false, true]) {
 }
 
 const raw =
-  "https://raw.githubusercontent.com/" + p.handle + "/" + p.handle + "/refs/heads/output"
-const picture = (base, alt, href) =>
-  `<a href="${href}"><picture><source media="(max-width: 767px)" srcset="${base}-mobile.svg"><img src="${base}.svg" width="100%" alt="${esc(alt)}"></picture></a>`
-const mark = (slug) =>
-  `<img src="assets/${slug}.png" width="21" height="21" align="absmiddle" alt="">`
-const work = p.work
-  .map(
-    ([slug, name, url, note]) =>
-      `${mark(slug)} **[${name}](${url.startsWith("/") ? p.site + url : url})** · ${note}`,
-  )
-  .join("\n\n")
+  "https://raw.githubusercontent.com/" +
+  p.handle +
+  "/" +
+  p.handle +
+  "/refs/heads/output"
+const picture = (base, alt, href, width = "100%") =>
+  `<a href="${href}"><picture><source media="(max-width: 767px)" srcset="${base}-mobile.svg"><img src="${base}.svg" width="${width}" alt="${esc(alt)}"></picture></a>`
 const links = (entries) =>
   entries
     .map(([text, href]) => `<a href="${href}">${text}</a>`)
@@ -47,21 +52,15 @@ ${picture("assets/hero", p.name + " · " + p.role + " · Visit my portfolio", p.
 
 <p align="center">${links([
     ["Portfolio", p.site],
-    ["Projects", p.site + "/projects"],
+    ["Activity", p.site + "/#activity"],
     ["Experience", p.site + "/experience"],
   ])}</p>
 
 ${p.bio}
 
-${p.afterHours.replace("[Ballers Addict]", mark("ballers-addict") + "&nbsp;[Ballers Addict]")}
+${picture("assets/projects", "View projects", p.site + "/projects")}
 
-${p.community.replace("[GDGoC IPB]", mark("gdgoc-ipb") + "&nbsp;[GDGoC IPB]")}
-
-## Selected work
-
-${work}
-
-${p.awards}
+${picture("assets/tools", "Tools I use, including TypeScript, Three.js, React, Figma, Python and PostgreSQL", p.site + "/experience")}
 
 <details>
 <summary>Tools I use</summary>
@@ -72,7 +71,8 @@ ${p.tools.map(([area, tools]) => `- **${area}** · ${tools}`).join("\n")}
 
 ${picture(raw + "/bloom", "GitHub contributions by day, updated nightly. View my experience and activity.", p.site + "/#activity")}
 
-<p align="center"><strong><a href="${p.site}/wall">Leave me a postcard</a></strong></p>
-<p align="center">${links(p.contact)}</p>
+${picture("assets/postcard", "Leave me a postcard", p.site + "/wall")}
+
+<p align="center">${p.contact.map(([name, url]) => picture("assets/contact-" + name.toLowerCase(), name, url, "31%")).join(" ")}</p>
 `,
 )

@@ -2,27 +2,13 @@
 
 <a href="https://www.dikaaprilio.web.id"><picture><source media="(max-width: 767px)" srcset="assets/hero-mobile.svg"><img src="assets/hero.svg" width="100%" alt="Dika Aprilio Wibowo · Product Engineer · Visit my portfolio"></picture></a>
 
-<p align="center"><a href="https://www.dikaaprilio.web.id">Portfolio</a> &nbsp; · &nbsp; <a href="https://www.dikaaprilio.web.id/projects">Projects</a> &nbsp; · &nbsp; <a href="https://www.dikaaprilio.web.id/experience">Experience</a></p>
+<p align="center"><a href="https://www.dikaaprilio.web.id">Portfolio</a> &nbsp; · &nbsp; <a href="https://www.dikaaprilio.web.id/#activity">Activity</a> &nbsp; · &nbsp; <a href="https://www.dikaaprilio.web.id/experience">Experience</a></p>
 
-I’m Dika, a software engineering student at IPB University in Bogor, Indonesia. I co-founded [Omongin](https://omongin.id), where more than 400 students learn English. That’s our mascot, Kopi, asleep on the hill.
+I’m Dika. I study software engineering at IPB University in Bogor, co-founded [Omongin](https://omongin.id) and make short films after class.
 
-I make short films in my spare time. For <img src="assets/ballers-addict.png" width="21" height="21" align="absmiddle" alt="">&nbsp;[Ballers Addict](https://ballersaddict.com), I split a dunk into 16 layers and let visitors control the timing by scrolling.
+<a href="https://www.dikaaprilio.web.id/projects"><picture><source media="(max-width: 767px)" srcset="assets/projects-mobile.svg"><img src="assets/projects.svg" width="100%" alt="View projects"></picture></a>
 
-As chapter lead at <img src="assets/gdgoc-ipb.png" width="21" height="21" align="absmiddle" alt="">&nbsp;[GDGoC IPB](https://www.gdgocipb.com/), I rebuilt our campus courtyard in 3D. During my term, the community grew from 1,093 to over 4,200 members.
-
-## Selected work
-
-<img src="assets/english-chill-course.png" width="21" height="21" align="absmiddle" alt=""> **[Omongin](https://omongin.id)** · Rehearse for a job interview in English with questions based on your CV.
-
-<img src="assets/tech-league.png" width="21" height="21" align="absmiddle" alt=""> **[Tech League](https://www.dikaaprilio.web.id/projects/tech-league)** · I led the website and campaign for a national competition that drew 1,500 teams across three tracks.
-
-<img src="assets/aksesin.png" width="21" height="21" align="absmiddle" alt=""> **[Aksesin](https://www.dikaaprilio.web.id/projects/aksesin)** · Check accessibility from drop-off to destination at 229 places in Bogor and Bandung.
-
-<img src="assets/kotahujan.png" width="21" height="21" align="absmiddle" alt=""> **[kotahujan.id](https://kotahujan.id)** · Find places to eat in Bogor and plan a trip by BISKITA or angkot.
-
-<img src="assets/lokerin.png" width="21" height="21" align="absmiddle" alt=""> **[Lokerin](https://github.com/dikaprilio/lokerin-backend)** · Talk through your experience, confirm the details and turn them into a PDF CV.
-
-Aksesin, kotahujan.id and Lokerin each won first place at a national competition.
+<a href="https://www.dikaaprilio.web.id/experience"><picture><source media="(max-width: 767px)" srcset="assets/tools-mobile.svg"><img src="assets/tools.svg" width="100%" alt="Tools I use, including TypeScript, Three.js, React, Figma, Python and PostgreSQL"></picture></a>
 
 <details>
 <summary>Tools I use</summary>
@@ -36,5 +22,6 @@ Aksesin, kotahujan.id and Lokerin each won first place at a national competition
 
 <a href="https://www.dikaaprilio.web.id/#activity"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/dikaprilio/dikaprilio/refs/heads/output/bloom-mobile.svg"><img src="https://raw.githubusercontent.com/dikaprilio/dikaprilio/refs/heads/output/bloom.svg" width="100%" alt="GitHub contributions by day, updated nightly. View my experience and activity."></picture></a>
 
-<p align="center"><strong><a href="https://www.dikaaprilio.web.id/wall">Leave me a postcard</a></strong></p>
-<p align="center"><a href="https://linkedin.com/in/dikaaprilio">LinkedIn</a> &nbsp; · &nbsp; <a href="https://instagram.com/dikaaprilio.w">Instagram</a> &nbsp; · &nbsp; <a href="mailto:apridika07@gmail.com">Email</a></p>
+<a href="https://www.dikaaprilio.web.id/wall"><picture><source media="(max-width: 767px)" srcset="assets/postcard-mobile.svg"><img src="assets/postcard.svg" width="100%" alt="Leave me a postcard"></picture></a>
+
+<p align="center"><a href="https://linkedin.com/in/dikaaprilio"><picture><source media="(max-width: 767px)" srcset="assets/contact-linkedin-mobile.svg"><img src="assets/contact-linkedin.svg" width="31%" alt="LinkedIn"></picture></a> <a href="https://instagram.com/dikaaprilio.w"><picture><source media="(max-width: 767px)" srcset="assets/contact-instagram-mobile.svg"><img src="assets/contact-instagram.svg" width="31%" alt="Instagram"></picture></a> <a href="mailto:apridika07@gmail.com"><picture><source media="(max-width: 767px)" srcset="assets/contact-email-mobile.svg"><img src="assets/contact-email.svg" width="31%" alt="Email"></picture></a></p>

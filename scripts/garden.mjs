@@ -88,7 +88,12 @@ export function garden(activity, mobile) {
     const x = left + gap * (i + 0.5)
     week.forEach(({ date, count }, j) => {
       const tier = count ? 1 + cutoffs.filter((c) => count > c).length : 0
-      body += `<use xlink:href="#b${tier}" x="${r(x)}" y="${r(top + j * gap)}"/>`
+      const mark = `<use xlink:href="#b${tier}"/>`
+      const petal =
+        tier === 4
+          ? `<g class="flower" style="animation-delay:${r(i * 0.065 + j * 0.09)}s">${mark}</g>`
+          : mark
+      body += `<g transform="translate(${r(x)} ${r(top + j * gap)})">${petal}</g>`
       if (date.endsWith("-01") && i >= nextLabel && i < weeks - 1) {
         const month = new Date(date).toLocaleString("en-US", {
           month: "short",
@@ -105,6 +110,8 @@ export function garden(activity, mobile) {
     title,
     weights: [700, 800],
     defs,
+    css: `@keyframes bloom{0%,25%,100%{transform:scale(1)}12%{transform:scale(1.17) rotate(24deg)}}
+      @media(prefers-reduced-motion:no-preference){.flower{animation:bloom 6.8s ease-in-out infinite}}`,
     body: `<g clip-path="url(#meadow)">${body}</g>`,
   })
 }
