@@ -5,19 +5,11 @@ export const profile = {
   handle: "dikaprilio",
   site: "https://www.dikaaprilio.web.id",
   role: "Product Engineer",
-  bio: "I’m Dika. I study software engineering at IPB University in Bogor, co-founded [Omongin](https://omongin.id) and make short films after class.",
-  tools: [
-    [
-      "Web and mobile",
-      "TypeScript, JavaScript, Next.js, React, React Native, Expo, Tailwind CSS",
-    ],
-    [
-      "Backend and data",
-      "Python, Fastify, Drizzle, PostgreSQL, pgvector, Convex, Supabase",
-    ],
-    ["Design and motion", "Figma, Illustrator, Three.js"],
-    ["Development", "Git, GitHub Actions, Vercel, Claude Code, Mastra, MCP"],
-  ],
+  bio: {
+    title: "Hi, I’m Dika.",
+    body: "I study software engineering at IPB University in Bogor. I co-founded Omongin and make short films after class.",
+    href: "https://omongin.id",
+  },
   activity: { hide: [] },
   contact: [
     ["LinkedIn", "https://linkedin.com/in/dikaaprilio"],

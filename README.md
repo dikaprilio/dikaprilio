@@ -2,23 +2,13 @@
 
 <a href="https://www.dikaaprilio.web.id"><picture><source media="(max-width: 767px)" srcset="assets/hero-mobile.svg"><img src="assets/hero.svg" width="100%" alt="Dika Aprilio Wibowo · Product Engineer · Visit my portfolio"></picture></a>
 
-<p align="center"><a href="https://www.dikaaprilio.web.id">Portfolio</a> &nbsp; · &nbsp; <a href="https://www.dikaaprilio.web.id/#activity">Activity</a> &nbsp; · &nbsp; <a href="https://www.dikaaprilio.web.id/experience">Experience</a></p>
+<p align="center"><a href="https://www.dikaaprilio.web.id"><picture><source media="(max-width: 767px)" srcset="assets/nav-portfolio-mobile.svg"><img src="assets/nav-portfolio.svg" width="31%" alt="Portfolio"></picture></a> <a href="https://www.dikaaprilio.web.id/#activity"><picture><source media="(max-width: 767px)" srcset="assets/nav-activity-mobile.svg"><img src="assets/nav-activity.svg" width="31%" alt="Activity"></picture></a> <a href="https://www.dikaaprilio.web.id/experience"><picture><source media="(max-width: 767px)" srcset="assets/nav-experience-mobile.svg"><img src="assets/nav-experience.svg" width="31%" alt="Experience"></picture></a></p>
 
-I’m Dika. I study software engineering at IPB University in Bogor, co-founded [Omongin](https://omongin.id) and make short films after class.
+<a href="https://omongin.id"><picture><source media="(max-width: 767px)" srcset="assets/bio-mobile.svg"><img src="assets/bio.svg" width="100%" alt="Hi, I’m Dika. I study software engineering at IPB University in Bogor. I co-founded Omongin and make short films after class. Visit Omongin."></picture></a>
 
 <a href="https://www.dikaaprilio.web.id/projects"><picture><source media="(max-width: 767px)" srcset="assets/projects-mobile.svg"><img src="assets/projects.svg" width="100%" alt="View projects"></picture></a>
 
 <a href="https://www.dikaaprilio.web.id/experience"><picture><source media="(max-width: 767px)" srcset="assets/tools-mobile.svg"><img src="assets/tools.svg" width="100%" alt="Tools I use, including TypeScript, Three.js, React, Figma, Python and PostgreSQL"></picture></a>
-
-<details>
-<summary>Tools I use</summary>
-
-- **Web and mobile** · TypeScript, JavaScript, Next.js, React, React Native, Expo, Tailwind CSS
-- **Backend and data** · Python, Fastify, Drizzle, PostgreSQL, pgvector, Convex, Supabase
-- **Design and motion** · Figma, Illustrator, Three.js
-- **Development** · Git, GitHub Actions, Vercel, Claude Code, Mastra, MCP
-
-</details>
 
 <a href="https://www.dikaaprilio.web.id/#activity"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/dikaprilio/dikaprilio/refs/heads/output/bloom-mobile.svg"><img src="https://raw.githubusercontent.com/dikaprilio/dikaprilio/refs/heads/output/bloom.svg" width="100%" alt="GitHub contributions by day, updated nightly. View my experience and activity."></picture></a>
 

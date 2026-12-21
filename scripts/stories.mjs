@@ -1,6 +1,6 @@
 // Every strip is one link on GitHub. All motion lives inside the SVG and
 // each still is independently legible when the viewer disables animation.
-import { doc, text, icon, icons } from "./lib/kit.mjs"
+import { doc, text, icon, icons, measure } from "./lib/kit.mjs"
 import { image } from "./hero.mjs"
 
 const ink = "#112f43",
@@ -49,7 +49,7 @@ const css = `
  .route{animation:route 2.5s linear infinite}
  .paper{animation:card 5s ease-in-out infinite}
 }`
-function panel(w, h, bg, body, title, defs = "") {
+function panel(w, h, bg, body, title, defs = "", motion = "") {
   const edge = 26
   const link = at(
     w - 42,
@@ -60,7 +60,7 @@ function panel(w, h, bg, body, title, defs = "") {
     w,
     h,
     title,
-    css,
+    css: css + motion,
     weights: [700, 800],
     defs: `<clipPath id="pane">${rect(0, 0, w, h, edge, white)}</clipPath>${defs}`,
     body: `<g clip-path="url(#pane)">${rect(0, 0, w, h, 0, bg)}${body}${link}</g>`,
@@ -246,21 +246,111 @@ export function tools(m) {
   })
 }
 
-export function contact(label, m) {
+// The slate pivots at its hinge while Kopi gently rocks behind it.
+export function bio(m, intro) {
+  const w = m ? 400 : 900,
+    x = m ? 26 : 48,
+    size = m ? 20 : 23
+  // Keep the school name and the last phrase together at narrow widths.
+  const lines = []
+  for (const part of intro.body.split(/(IPB University|after class\.)/)) {
+    const chunks =
+      part === "IPB University" || part === "after class."
+        ? [part]
+        : part.trim().split(/\s+/).filter(Boolean)
+    for (const word of chunks) {
+      const line = lines.length ? lines.at(-1) + " " + word : word
+      if (
+        !lines.length ||
+        measure(line, size, 700, -size * 0.025) > (m ? 350 : 495)
+      )
+        lines.push(word)
+      else lines[lines.length - 1] = line
+    }
+  }
+  const base = m ? 110 : 121
+  const bottom = base + (lines.length - 1) * size * 1.36
+  const h = Math.ceil(bottom + (m ? 201 : 49))
+  const title = words(x, m ? 62 : 77, intro.title, m ? 39 : 48)
+  const underline = `<path d="M${x + (m ? 114 : 140)} ${m ? 74 : 90}q45 -8 ${m ? 77 : 94} -5" fill="none" stroke="#57c9ab" stroke-width="5" stroke-linecap="round"/>`
+  const copy = lines
+    .map((s, i) => {
+      const y = base + i * size * 1.36
+      return words(x, y, s, size, ink, 700).replace(
+        "Omongin",
+        '<tspan fill="#1461b9" font-weight="800">Omongin</tspan>',
+      )
+    })
+    .join("")
+  const stripes = Array.from({ length: 4 }, (_, i) =>
+    at(8 + i * 26, 0, '<path d="M0 0H11L22 14H11Z" fill="#fffcf3"/>'),
+  ).join("")
+  const slate =
+    rect(0, 0, 116, 84, 9, "#123650") +
+    rect(3, 20, 110, 60, 5, "#23506b") +
+    stripes +
+    '<path d="M13 40H103M13 60H103M45 40V75M76 40V75" fill="none" stroke="white" stroke-width="2" opacity=".83"/>' +
+    move(
+      "clap",
+      rect(0, -15, 116, 15, 3, "#123650") +
+        at(116, -15, '<g transform="scale(-1 1)">' + stripes + "</g>"),
+    ) +
+    '<path d="M0 13V-8Q0-15 7-15L26 5V13Z" fill="#40799b"/><circle cx="7" cy="-5" r="3.3" fill="white"/>'
+  const art = at(
+    m ? 213 : 725,
+    h,
+    move("wave", image("kopi.png", -102, -221, 210, 270)) +
+      at(-134, -82, '<g transform="rotate(-9)">' + slate + "</g>", 0.91) +
+      glint(-119, -155, 0.92, "#efb32a") +
+      glint(103, -93, 0.7, "#3bb999", 1.4),
+    m ? 0.84 : 1,
+  )
+  return panel(
+    w,
+    h,
+    "url(#wash)",
+    title + underline + copy + art,
+    intro.title + " " + intro.body,
+    gradient("#fff7df", "#fffdf6"),
+    `@keyframes clap{0%,45%,100%{transform:rotate(-18deg)}51%,57%{transform:rotate(0)}64%{transform:rotate(-20deg)}}
+@media(prefers-reduced-motion:no-preference){ .clap{animation:clap 4.6s ease-in-out infinite;transform-origin:7px -5px}}`,
+  )
+}
+
+const navigationMarks = {
+  portfolio:
+    '<rect x="-20" y="-16" width="40" height="32" rx="7" fill="#197cce"/><path d="M-16-5H16V8Q16 12 12 12H-12Q-16 12-16 8Z" fill="#ecf9ff"/><circle cx="-12" cy="-10" r="2" fill="white"/><circle cx="-5" cy="-10" r="2" fill="#a9ffda"/><path d="M-15 10-6 0 0 7 6 2 15 12H-13Z" fill="#62bb88"/>',
+  activity:
+    '<g fill="#13856b">' +
+    Array.from(
+      { length: 6 },
+      (_, i) =>
+        '<ellipse rx="7" ry="11" cy="-10" transform="rotate(' + i * 60 + ')"/>',
+    ).join("") +
+    '</g><circle r="7" fill="#ffdf74"/>',
+  experience:
+    '<rect x="-8" y="-18" width="16" height="13" rx="4" fill="none" stroke="#573e98" stroke-width="4"/><rect x="-20" y="-11" width="40" height="28" rx="6" fill="#6d54bb"/><rect x="-20" y="-12" width="40" height="17" rx="6" fill="#9177d8"/><rect x="-4" y="0" width="8" height="9" rx="2" fill="#ffe8a1"/>',
+}
+
+export function button(label, m) {
   const w = m ? 144 : 276,
     h = m ? 113 : 76
   const id = label.toLowerCase()
   const [start, end] = {
+    portfolio: ["#e7f7ff", "#bee3ff"],
+    activity: ["#edfff7", "#bff3df"],
+    experience: ["#f4efff", "#e0d6ff"],
     linkedin: ["#e4f7ff", "#bee5ff"],
     instagram: ["#ffddfb", "#ffe6d0"],
     email: ["#defff2", "#bff1e5"],
   }[id]
   const mark =
-    id === "linkedin"
+    navigationMarks[id] ??
+    (id === "linkedin"
       ? image("linkedin.png", -19, -19, 38, 38)
       : id === "instagram"
         ? icon("instagram", -16, -16, 32, "url(#social)")
-        : '<path d="M-17-10 0 3 17-10V12H-17Z" fill="#fff"/><path d="M-17 12V-9L0 4 17-9V12" fill="none" stroke="#168067" stroke-width="4" stroke-linejoin="round"/>'
+        : '<path d="M-17-10 0 3 17-10V12H-17Z" fill="#fff"/><path d="M-17 12V-9L0 4 17-9V12" fill="none" stroke="#168067" stroke-width="4" stroke-linejoin="round"/>')
   const body =
     rect(0, 0, w, h, m ? 24 : 38, "url(#wash)") +
     `<rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="${m ? 23 : 36}" fill="none" stroke="white" stroke-opacity=".68" stroke-width="2"/>` +
@@ -273,7 +363,7 @@ export function contact(label, m) {
       m ? 72 : 78,
       m ? 91 : 46,
       label,
-      m ? 21 : 24,
+      m ? (label === "Experience" ? 19 : 21) : label === "Experience" ? 22 : 24,
       ink,
       800,
       m ? "middle" : "start",
